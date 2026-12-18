@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soundbox</title>
+<meta name="theme-color" content="#f6f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Soundbox">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#16161a;--mute:#76767f;--line:#e5e5e1;--acc:#16161a;--accink:#fff;--hi:#eeeeea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101012;--card:#19191c;--ink:#f2f2f0;--mute:#8d8d96;--line:#2a2a2f;--acc:#f2f2f0;--accink:#101012;--hi:#232327;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+.app{max-width:1000px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:220px 1fr;gap:20px}
+@media(max-width:720px){.app{grid-template-columns:1fr}}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:-.02em;grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:600}
+.pl{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;cursor:pointer;gap:8px}
+.pl:hover,.pl.on{background:var(--hi)}.pl.on{font-weight:600}
+.pl small{color:var(--mute);font-weight:400}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px}
+button:hover{background:var(--hi)}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+button.pri:hover{opacity:.88}
+button.tog.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:wait}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.add{display:grid;grid-template-columns:1fr 160px auto;gap:8px}
+@media(max-width:720px){.add{grid-template-columns:1fr}}
+.msg{font-size:13px;color:var(--mute);margin:8px 0 0;min-height:18px}.msg.err{color:#d6453d}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.title{font-size:18px;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sub{color:var(--mute);font-size:13px;margin:2px 0 12px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--mute);font-size:12px}
+.bar input{flex:1;padding:0;accent-color:var(--acc)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.on{background:var(--hi);border-radius:9px}
+.row .n{width:22px;color:var(--mute);font-size:13px;text-align:right}
+.row .t{flex:1;min-width:0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row select{padding:5px 6px;font-size:13px;max-width:110px}
+.row button{padding:5px 9px;font-size:13px}
+.empty{color:var(--mute);text-align:center;padding:22px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.hd b{font-size:15px}
+.row input.iv{width:64px;padding:0;border:0;background:none;accent-color:var(--acc)}
+.vv{font-size:12px;color:var(--mute);width:40px;text-align:right;flex:none}
+.mast{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.mast label{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:6px}
+.mast input{width:100%;padding:0;border:0;background:none;accent-color:var(--acc)}
+
+/* iPhone layout */
+body{padding-bottom:env(safe-area-inset-bottom)}
+.app{padding-top:max(16px,env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+button{min-height:40px;touch-action:manipulation}
+input,select{font-size:16px}
+@media(max-width:720px){
+  .app{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  h1{font-size:22px}
+  .side{order:1}
+  .main{order:2;gap:12px}
+  .side{padding:12px}
+  #lists{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .pl{flex:0 0 auto;white-space:nowrap}
+  .side #newPl{margin-top:6px!important}
+  .mast{margin-top:10px}
+  .add{grid-template-columns:1fr;gap:8px}
+  .add button{width:100%}
+  .ctl{gap:7px}
+  .ctl button{flex:1 1 calc(33.333% - 7px);padding:9px 7px}
+  .hd{align-items:flex-start;flex-wrap:wrap}
+  .hd>span{display:flex;gap:6px;flex-wrap:wrap}
+  .row{gap:7px;padding:10px 2px}
+  .row .t{min-width:70px}
+  .row select{max-width:92px}
+  .row button{min-width:38px;min-height:38px}
+  .row input.iv{width:54px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>Soundbox</h1>
+<aside class="side card">
+<h2>Playlists</h2>
+<div id="lists"></div>
+<button style="width:100%;margin-top:10px" id="newPl">+ New playlist</button>
+<div class="mast"><label><span>Master volume</span><b id="mv">0%</b></label><input type="range" id="mvol" min="-100" max="100" step="1" value="0" title="Applies to all sounds (double-click to reset)"></div>
+</aside>
+<main class="main">
+<section class="card">
+<div class="add">
+<input id="url" placeholder="Paste a TikTok video link…" autocomplete="off">
+<input id="name" placeholder="Name (optional)" autocomplete="off">
+<button class="pri" id="addBtn">Add sound</button>
+</div>
+<p class="msg" id="msg">Paste a link and the sound is added and played.</p>
+</section>
+<section class="card">
+<div class="title" id="ttl">Nothing playing</div>
+<div class="sub" id="sub">Add a sound, then press it to play.</div>
+<div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+<div class="ctl">
+<button id="prev">⏮ Prev</button>
+<button class="pri" id="pp">▶ Play</button>
+<button id="next">Next ⏭</button>
+<button class="tog" id="shuf">Shuffle</button>
+<button class="tog" id="rep">Repeat</button>
+<span class="vv" id="eff" style="width:auto;margin-left:auto;align-self:center"></span>
+</div>
+<audio id="au" preload="auto"></audio>
+</section>
+<section class="card">
+<div class="hd"><b id="plName"></b><span>
+<button id="shufPlay">Shuffle play</button>
+<button id="ren">Rename</button>
+<button id="del">Delete</button></span></div>
+<div id="tracks"></div>
+</section>
+</main>
+</div>
+<script>
+const KEY='soundbox.standalone.v1';
+const $=s=>document.getElementById(s);
+const au=$('au');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=load(),cur=null,retried=false;S.master=S.master||0;
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.lists&&o.lists.length)return o}}catch(e){}return{lists:[{id:'l1',name:'Library',tracks:[]}],active:'l1',shuffle:false,repeat:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const L=id=>S.lists.find(l=>l.id===id);
+const act=()=>L(S.active)||S.lists[0];
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const fv=n=>(n>0?'+':'')+n+'%';
+function applyVol(){
+  let o=0;
+  if(cur){const l=L(cur.list),t=l&&l.tracks.find(x=>x.id===cur.track);o=t?(t.vol||0):0}
+  const eff=Math.max(0,Math.min(100,100+S.master+o));
+  au.volume=eff/100;
+  $('eff').textContent=cur?'Output '+eff+'%':'';
+}
+function say(t,err){const m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'')}
+function clearNow(){cur=null;au.pause();au.removeAttribute('src');au.load();$('ttl').textContent='Nothing playing';$('sub').textContent='';}
+
+function render(){
+  $('lists').innerHTML=S.lists.map(l=>`<div class="pl ${l.id===S.active?'on':''}" data-id="${l.id}"><span>${esc(l.name)}</span><small>${l.tracks.length}</small></div>`).join('');
+  const a=act();
+  $('plName').textContent=a.name;
+  $('del').style.display=S.lists.length>1?'':'none';
+  $('tracks').innerHTML=a.tracks.length?a.tracks.map((t,i)=>{
+    const on=cur&&cur.list===a.id&&cur.track===t.id;
+    const opts=S.lists.filter(l=>l.id!==a.id).map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+    return `<div class="row ${on?'on':''}"><span class="n">${on?'♪':i+1}</span><span class="t" data-play="${t.id}">${esc(t.title)}</span><input type="range" class="iv" data-iv="${t.id}" min="-100" max="100" value="${t.vol||0}" title="Track volume (double-click to reset)"><span class="vv" id="vv-${t.id}">${fv(t.vol||0)}</span>${opts?`<select data-cp="${t.id}"><option value="">Add to…</option>${opts}</select>`:''}<button data-rm="${t.id}" title="Remove">✕</button></div>`}).join(''):'<div class="empty">No sounds here yet. Paste a link above.</div>';
+  $('shuf').classList.toggle('on',S.shuffle);
+  $('rep').classList.toggle('on',S.repeat);
+  $('pp').textContent=(cur&&!au.paused)?'⏸ Pause':'▶ Play';
+}
+
+async function fetchAudio(url){
+  const r=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(url));
+  const d=await r.json();
+  if(d.code!==0||!d.data)throw new Error(d.msg||'Couldn’t fetch that sound.');
+  const m=d.data.music_info||{};
+  let src=d.data.music||m.play;
+  if(!src)throw new Error('No sound found for that link.');
+  if(src.startsWith('/'))src='https://www.tikwm.com'+src;
+  const title=(m.title&&m.author&&m.title.indexOf(m.author)<0?m.title+' · '+m.author:m.title)||d.data.title||'Untitled sound';
+  return {audio:src,title:title.slice(0,90),key:String(m.id||d.data.id||src)};
+}
+function play(listId,trackId){
+  const l=L(listId),t=l&&l.tracks.find(x=>x.id===trackId);
+  if(!t)return;
+  cur={list:listId,track:trackId};retried=false;applyVol();
+  au.src=t.audio;
+  au.play().catch(()=>{});
+  $('ttl').textContent=t.title;
+  $('sub').textContent=`${l.name} · ${l.tracks.findIndex(x=>x.id===trackId)+1} of ${l.tracks.length}`;
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Soundbox'})}catch(e){}}
+  render();
+}
+function step(dir,auto){
+  if(!cur){const a=act();if(a.tracks.length)play(a.id,(S.shuffle?a.tracks[Math.floor(Math.random()*a.tracks.length)]:a.tracks[0]).id);return}
+  const l=L(cur.list);if(!l||!l.tracks.length)return;
+  const n=l.tracks.length,i=l.tracks.findIndex(t=>t.id===cur.track);
+  let j;
+  if(auto&&S.repeat&&n===1)j=i;
+  else if(S.shuffle&&n>1&&dir>0){do{j=Math.floor(Math.random()*n)}while(j===i)}
+  else{j=i+dir;if(j>=n){if(auto&&!S.repeat){render();return}j=0}if(j<0)j=n-1}
+  play(l.id,l.tracks[j].id);
+}
+au.addEventListener('ended',()=>step(1,true));
+au.addEventListener('play',render);au.addEventListener('pause',render);
+au.addEventListener('loadedmetadata',()=>{$('dur').textContent=fmt(au.duration)});
+au.addEventListener('timeupdate',()=>{$('cur').textContent=fmt(au.currentTime);if(au.duration&&!seeking)$('seek').value=au.currentTime/au.duration*1000});
+au.addEventListener('error',async()=>{
+  if(!cur||retried)return;retried=true;
+  const t=L(cur.list).tracks.find(x=>x.id===cur.track);if(!t)return;
+  say('Re-fetching sound…');
+  try{const d=await fetchAudio(t.url);t.audio=d.audio;save();au.src=d.audio;au.play().catch(()=>{});say('')}
+  catch(e){say(e.message,1)}
+});
+let seeking=false;
+$('seek').addEventListener('input',()=>{seeking=true});
+$('seek').addEventListener('change',()=>{if(au.duration)au.currentTime=$('seek').value/1000*au.duration;seeking=false});
+
+async function add(){
+  const url=$('url').value.trim();
+  if(!url){say('Paste a TikTok link first.',1);return}
+  const btn=$('addBtn');btn.disabled=true;say('Fetching sound… this can take a few seconds.');
+  try{
+    const d=await fetchAudio(url);
+    const a=act();
+    const ex=a.tracks.find(t=>t.key===d.key);
+    if(ex){say('That sound is already in this playlist.',1);play(a.id,ex.id);return}
+    const t={id:uid(),url,key:d.key,audio:d.audio,title:$('name').value.trim()||d.title};
+    a.tracks.push(t);save();
+    $('url').value='';$('name').value='';
+    say('Added.');play(a.id,t.id);
+  }catch(e){say(e.message==='Failed to fetch'?'Couldn’t reach the sound service. Check your internet, or it may be blocked or busy.':e.message,1)}
+  finally{btn.disabled=false}
+}
+$('addBtn').onclick=add;
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+
+$('lists').onclick=e=>{const r=e.target.closest('.pl');if(r){S.active=r.dataset.id;save();render()}};
+$('newPl').onclick=()=>{
+  const box=document.createElement('div');box.className='pl';
+  box.innerHTML='<input id="plIn" placeholder="Playlist name" style="width:100%">';
+  $('lists').appendChild(box);
+  const inp=$('plIn');inp.focus();let fin=false;
+  const done=ok=>{if(fin)return;fin=true;const v=inp.value.trim();if(ok&&v){const l={id:uid(),name:v,tracks:[]};S.lists.push(l);S.active=l.id;save()}render()};
+  inp.onkeydown=e=>{if(e.key==='Enter')done(1);if(e.key==='Escape')done(0)};
+  inp.onblur=()=>done(1);
+};
+$('ren').onclick=()=>{
+  const h=$('plName');const inp=document.createElement('input');inp.value=act().name;h.replaceWith(inp);inp.focus();inp.select();let fin=false;
+  const done=ok=>{if(fin)return;fin=true;const v=inp.value.trim();if(ok&&v){act().name=v;save()}const b=document.createElement('b');b.id='plName';inp.replaceWith(b);render()};
+  inp.onkeydown=e=>{if(e.key==='Enter')done(1);if(e.key==='Escape')done(0)};inp.onblur=()=>done(1);
+};
+let delArm=0;
+$('del').onclick=()=>{
+  if(!delArm){$('del').textContent='Really delete?';delArm=setTimeout(()=>{delArm=0;$('del').textContent='Delete'},3000);return}
+  clearTimeout(delArm);delArm=0;$('del').textContent='Delete';
+  const id=S.active;if(cur&&cur.list===id)clearNow();
+  S.lists=S.lists.filter(l=>l.id!==id);S.active=S.lists[0].id;save();render();
+};
+$('tracks').onclick=e=>{
+  const p=e.target.closest('[data-play]');if(p){play(S.active,p.dataset.play);return}
+  const r=e.target.closest('[data-rm]');
+  if(r){const a=act();a.tracks=a.tracks.filter(t=>t.id!==r.dataset.rm);if(cur&&cur.track===r.dataset.rm)clearNow();save();render()}
+};
+$('tracks').onchange=e=>{
+  const s=e.target.closest('[data-cp]');if(!s||!s.value)return;
+  const src=act().tracks.find(t=>t.id===s.dataset.cp),dst=L(s.value);
+  if(src&&dst){if(dst.tracks.some(t=>t.key===src.key))say(`Already in ${dst.name}.`,1);else{dst.tracks.push({...src,id:uid()});save();say(`Added to ${dst.name}.`)}}
+  render();
+};
+$('pp').onclick=()=>{if(!cur){step(1);return}au.paused?au.play().catch(()=>{}):au.pause()};
+$('next').onclick=()=>step(1);
+$('prev').onclick=()=>step(-1);
+$('shuf').onclick=()=>{S.shuffle=!S.shuffle;save();render()};
+$('rep').onclick=()=>{S.repeat=!S.repeat;save();render()};
+$('shufPlay').onclick=()=>{const a=act();if(!a.tracks.length)return;S.shuffle=true;save();play(a.id,a.tracks[Math.floor(Math.random()*a.tracks.length)].id)};
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}catch(e){}}
+$('mvol').value=S.master;$('mv').textContent=fv(S.master);
+$('mvol').addEventListener('input',e=>{S.master=+e.target.value;$('mv').textContent=fv(S.master);save();applyVol()});
+$('mvol').addEventListener('dblclick',()=>{$('mvol').value=0;$('mvol').dispatchEvent(new Event('input'))});
+$('tracks').addEventListener('input',e=>{
+  const r=e.target.closest('[data-iv]');if(!r)return;
+  const t=act().tracks.find(x=>x.id===r.dataset.iv);if(!t)return;
+  t.vol=+r.value;$('vv-'+t.id).textContent=fv(t.vol);save();applyVol();
+});
+$('tracks').addEventListener('dblclick',e=>{
+  const r=e.target.closest('[data-iv]');if(!r)return;
+  r.value=0;r.dispatchEvent(new Event('input',{bubbles:true}));
+});
+render();applyVol();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
